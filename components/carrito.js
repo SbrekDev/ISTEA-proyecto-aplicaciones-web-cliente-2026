@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
     section.innerHTML = '' +
       '<h2>Tu Carrito (<span id="carrito-cantidad">' + count + '</span> productos)</h2>' +
       cart.map(function (item) {
-        var imgSrc = item.imageurl || getDefaultImage()
+        var imgSrc = getFirstImage(item.imageurl)
         var catLabel = item.category ? item.category.charAt(0).toUpperCase() + item.category.slice(1) : ''
         return '' +
           '<div class="carrito-producto-item" data-id="' + item.id + '">' +

@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!bgBlobs) {
         var blobsDiv = document.createElement('div');
         blobsDiv.className = 'bg-blobs';
-        blobsDiv.innerHTML = '<div class="bg-blob bg-blob-1"></div><div class="bg-blob bg-blob-2"></div><div class="bg-blob bg-blob-3"></div>';
+        blobsDiv.innerHTML = '<div class="bg-blob bg-blob-1"></div><div class="bg-blob bg-blob-2"></div><div class="bg-blob bg-blob-3"></div><div class="bg-blob bg-blob-4"></div><div class="bg-blob bg-blob-5"></div>';
         document.body.prepend(blobsDiv);
     }
 });

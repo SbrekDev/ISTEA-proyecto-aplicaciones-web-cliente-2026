@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (destacadosGrid) {
         var featured = products.slice(0, 4)
         destacadosGrid.innerHTML = featured.map(function (p) {
-          var imgSrc = p.imageurl || getDefaultImage()
+          var imgSrc = getFirstImage(p.imageurl)
           var desc = p.description || ''
           var isOffer = p.offer === true
           var discountPct = isOffer && p.offerpercentage ? p.offerpercentage : 0
@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
               (isOffer ? '<span class="descuento">-' + discountPct + '%</span>' : '') +
               '<div class="card-imagen">' +
                 '<img src="' + imgSrc + '" alt="' + p.name + '" loading="lazy" onerror="this.src=\'' + getDefaultImage() + '\'">' +
+                '<span class="card-img-name">' + p.name + '</span>' +
               '</div>' +
               '<div class="card-contenido">' +
                 '<h3>' + p.name + '</h3>' +
@@ -46,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
           return
         }
         ofertasGrid.innerHTML = offerProducts.slice(0, 6).map(function (p) {
-          var imgSrc = p.imageurl || getDefaultImage()
+          var imgSrc = getFirstImage(p.imageurl)
           var desc = p.description || ''
           var discountPct = p.offerpercentage || 0
           var discountedPrice = p.price * (1 - discountPct / 100)
@@ -55,6 +56,7 @@ document.addEventListener('DOMContentLoaded', function () {
               '<span class="descuento">-' + discountPct + '%</span>' +
               '<div class="card-imagen">' +
                 '<img src="' + imgSrc + '" alt="' + p.name + '" loading="lazy" onerror="this.src=\'' + getDefaultImage() + '\'">' +
+                '<span class="card-img-name">' + p.name + '</span>' +
               '</div>' +
               '<div class="card-contenido">' +
                 '<h3>' + p.name + '</h3>' +

@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<h3>Resumen del Pedido</h3>' +
       '<div class="resumen-productos">' +
       cart.map(function (item) {
-        var imgSrc = item.imageurl || getDefaultImage()
+        var imgSrc = getFirstImage(item.imageurl)
         return '' +
           '<div class="resumen-producto">' +
             '<img src="' + imgSrc + '" alt="' + item.name + '" onerror="this.src=\'' + getDefaultImage() + '\'">' +

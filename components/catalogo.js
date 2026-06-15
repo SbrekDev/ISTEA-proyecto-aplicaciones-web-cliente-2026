@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       grid.innerHTML = filtered.map(function (p) {
-        var imgSrc = p.imageurl || getDefaultImage()
+        var imgSrc = getFirstImage(p.imageurl)
         var desc = p.description || ''
         var isOffer = p.offer === true
         var discountPct = isOffer && p.offerpercentage ? p.offerpercentage : 0
@@ -94,7 +94,10 @@ document.addEventListener('DOMContentLoaded', function () {
         return '' +
           '<article class="producto-card' + (isOffer ? ' oferta' : '') + '">' +
             (isOffer ? '<span class="descuento">-' + discountPct + '%</span>' : '') +
-            '<img src="' + imgSrc + '" alt="' + p.name + '" loading="lazy" onerror="this.src=\'' + getDefaultImage() + '\'">' +
+            '<div class="producto-img-wrap">' +
+        '<img src="' + imgSrc + '" alt="' + p.name + '" loading="lazy" onerror="this.src=\'' + getDefaultImage() + '\'">' +
+        '<span class="card-img-name">' + p.name + '</span>' +
+      '</div>' +
             '<div class="producto-info">' +
               '<h3>' + p.name + '</h3>' +
               '<p class="descripcion">' + desc + '</p>' +

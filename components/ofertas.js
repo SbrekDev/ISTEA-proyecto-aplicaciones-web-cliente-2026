@@ -19,14 +19,17 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       grid.innerHTML = offerProducts.map(function (p) {
-        var imgSrc = p.imageurl || getDefaultImage()
+        var imgSrc = getFirstImage(p.imageurl)
         var desc = p.description || ''
         var discountPct = p.offerpercentage || 0
         var discountedPrice = p.price * (1 - discountPct / 100)
         return '' +
           '<article class="producto-card oferta">' +
             '<span class="descuento">-' + discountPct + '%</span>' +
-            '<img src="' + imgSrc + '" alt="' + p.name + '" loading="lazy" onerror="this.src=\'' + getDefaultImage() + '\'">' +
+            '<div class="producto-img-wrap">' +
+        '<img src="' + imgSrc + '" alt="' + p.name + '" loading="lazy" onerror="this.src=\'' + getDefaultImage() + '\'">' +
+        '<span class="card-img-name">' + p.name + '</span>' +
+      '</div>' +
             '<div class="producto-info">' +
               '<h3>' + p.name + '</h3>' +
               '<p class="descripcion">' + desc + '</p>' +

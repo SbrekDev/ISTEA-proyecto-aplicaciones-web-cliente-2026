@@ -21,6 +21,11 @@ document.addEventListener('DOMContentLoaded', function() {
         return 'assets/images/thumbnail-default.webp'
     }
 
+    function getFirstImage(imageurl) {
+        if (Array.isArray(imageurl)) return imageurl[0]
+        return imageurl || getDefaultImage()
+    }
+
     function renderProducts(products) {
         if (!products || products.length === 0) {
             grid.innerHTML = '<div class="admin-empty">No se encontraron productos.</div>'
@@ -28,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         grid.innerHTML = products.map(function(p) {
-            var imgSrc = p.imageurl || getDefaultImage()
+            var imgSrc = getFirstImage(p.imageurl)
             var desc = p.description || 'Sin descripción'
             var isOffer = p.offer === true
             var discountPct = isOffer && p.offerpercentage ? p.offerpercentage : 0
@@ -37,9 +42,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
             return '<div class="admin-card' + (isOffer ? ' oferta' : '') + '" data-id="' + p.id + '">' +
                 (isOffer ? '<span class="descuento">-' + discountPct + '%</span>' : '') +
-                '<div class="card-imagen">' +
-                    '<img src="' + imgSrc + '" alt="' + p.name + '" loading="lazy" onerror="this.src=\'' + getDefaultImage() + '\'">' +
-                '</div>' +
+      '<div class="card-imagen">' +
+          '<img src="' + imgSrc + '" alt="' + p.name + '" loading="lazy" onerror="this.src=\'' + getDefaultImage() + '\'">' +
+          '<span class="card-img-name">' + p.name + '</span>' +
+      '</div>' +
                 '<div class="card-contenido">' +
                     '<div class="card-id">ID: ' + p.id + '</div>' +
                     '<h3>' + p.name + '</h3>' +
