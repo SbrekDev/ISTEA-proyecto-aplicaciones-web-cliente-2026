@@ -76,6 +76,11 @@ function getDefaultImage() {
   return 'assets/images/thumbnail-default.webp'
 }
 
+function getFirstImage(imageurl) {
+  if (Array.isArray(imageurl)) return imageurl[0]
+  return imageurl || getDefaultImage()
+}
+
 function renderCartUI() {
   var cart = getCart()
   var count = getCartCount()
@@ -96,7 +101,7 @@ function renderCartUI() {
       itemsContainer.innerHTML = '<p class="carrito-vacio" style="padding:1rem;text-align:center;color:var(--text-muted);">Tu carrito está vacío</p>'
     } else {
       itemsContainer.innerHTML = cart.map(function (item) {
-        var imgSrc = item.imageurl || getDefaultImage()
+        var imgSrc = getFirstImage(item.imageurl)
         return '<div class="carrito-producto">' +
           '<img src="' + imgSrc + '" alt="' + item.name + '" onerror="this.src=\'' + getDefaultImage() + '\'">' +
           '<div class="carrito-producto-info">' +

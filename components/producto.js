@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function renderProduct(p) {
-    var imgSrc = p.imageurl || getDefaultImage()
+    var imgSrc = getFirstImage(p.imageurl)
     var desc = p.description || ''
     var categoryLabel = p.category ? p.category.charAt(0).toUpperCase() + p.category.slice(1) : 'General'
     var playerRange = (p.minplayers || '?') + ' a ' + (p.maxplayers || '?')
@@ -112,19 +112,26 @@ document.addEventListener('DOMContentLoaded', function () {
           '</div>' +
         '</section>' +
 
-        '<section class="producto-galeria">' +
-          '<div class="galeria-principal">' +
-            '<input type="radio" name="galeria" id="img1" checked class="galeria-radio">' +
-            '<div class="galeria-contenido">' +
-              '<div class="galeria-slide">' +
-                '<img src="' + imgSrc + '" alt="' + p.name + '" onerror="this.src=\'' + getDefaultImage() + '\'">' +
-              '</div>' +
+        (function() {
+          var images = Array.isArray(p.imageurl) ? p.imageurl : [p.imageurl || getDefaultImage()]
+          var slides = '', thumbs = ''
+          images.forEach(function(url, idx) {
+            var id = 'img' + (idx + 1)
+            slides += '<div class="galeria-slide">' +
+              '<img src="' + url + '" alt="' + p.name + '" onerror="this.src=\'' + getDefaultImage() + '\'">' +
+            '</div>'
+            thumbs += '<label for="' + id + '" class="thumb"><img src="' + url + '" alt="Miniatura" onerror="this.src=\'' + getDefaultImage() + '\'"></label>'
+          })
+          return '<section class="producto-galeria">' +
+            '<div class="galeria-principal">' +
+              images.map(function(_, idx) {
+                return '<input type="radio" name="galeria" id="img' + (idx + 1) + '"' + (idx === 0 ? ' checked' : '') + ' class="galeria-radio">'
+              }).join('') +
+              '<div class="galeria-contenido">' + slides + '</div>' +
+              '<nav class="galeria-nav">' + thumbs + '</nav>' +
             '</div>' +
-            '<nav class="galeria-nav">' +
-              '<label for="img1" class="thumb"><img src="' + imgSrc + '" alt="Miniatura" onerror="this.src=\'' + getDefaultImage() + '\'"></label>' +
-            '</nav>' +
-          '</div>' +
-        '</section>' +
+          '</section>'
+        })() +
       '</div>' +
 
       '<section class="producto-caracteristicas">' +
