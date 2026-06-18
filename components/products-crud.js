@@ -32,7 +32,10 @@ async function createProduct(product) {
     headers,
     body: JSON.stringify(product)
   })
-  if (!res.ok) throw new Error(`Error al crear producto: ${res.status}`)
+  if (!res.ok) {
+    const body = await res.text()
+    throw new Error(`Error al crear producto: ${res.status} - ${body}`)
+  }
   return res.json()
 }
 

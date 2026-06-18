@@ -156,13 +156,13 @@
                 editorial: document.getElementById('editorial').value.trim(),
                 minplayers: parseInt(document.getElementById('jugadores_min').value),
                 maxplayers: parseInt(document.getElementById('jugadores_max').value),
-                gametime: document.getElementById('tiempo_juego').value.trim(),
+                gametime: parseInt(document.getElementById('tiempo_juego').value),
                 minage: parseInt(document.getElementById('edad_min').value),
                 category: document.getElementById('categoria').value,
                 language: document.getElementById('idioma').value.trim(),
                 price: parseFloat(document.getElementById('precio').value),
                 stock: document.getElementById('stock').value ? parseInt(document.getElementById('stock').value) : null,
-                imageurl: document.getElementById('imagen_url').value.trim() || null,
+                imageurl: document.getElementById('imagen_url').value.trim() ? [document.getElementById('imagen_url').value.trim()] : null,
                 weight: document.getElementById('peso').value ? parseFloat(document.getElementById('peso').value) : null,
                 offer: isOffer,
                 offerpercentage: isOffer ? parseInt(document.getElementById('porcentaje_oferta').value) : null
@@ -172,6 +172,7 @@
                 await createProduct(product)
                 showToast('Producto creado exitosamente', 'success')
                 this.reset()
+                setTimeout(function() { window.location.href = 'admin-productos.html' }, 1500)
             } catch (err) {
                 showToast('Error al crear producto: ' + err.message, 'error')
             } finally {
